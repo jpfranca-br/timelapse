@@ -1,5 +1,18 @@
 # RTSP Timelapse for Octoprint Integration
 
+## TL;DR
+
+- **What it is:** takes snapshots from an RTSP camera and turns them into a timelapse video. OctoPrint can start and stop it with each 3D print.
+- **Install:**
+  ```bash
+  sudo apt update -y && sudo apt install git ffmpeg -y
+  cd ~ && git clone https://github.com/jpfranca-br/timelapse.git
+  cd timelapse && chmod +x *.sh && ./initial_setup.sh
+  ```
+- **Configure:** set your camera's `rtsp=` URL in `config.txt`.
+- **Use:** `./manage.sh` opens a menu (start/stop, logs, create video). With OctoPrint, run `start_capture.sh` on *PrintStarted* and `create_video.sh` on *PrintDone/Cancelled/Failed*. See [OctoPrint Integration](#octoprint-integration).
+- **Output:** videos are saved in `~/timelapse/videos`.
+
 ## **Description**
 This project automates the process of capturing timelapses from an RTSP stream using a robust service designed for reliability and integration with **[OctoPrint](https://octoprint.org/)**. It ensures consistent performance even in the event of feed interruptions and provides tools for seamless management and timelapse creation.
 
